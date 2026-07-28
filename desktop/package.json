@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-hud-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Electron overlay shell for the JARVIS HUD — frameless, always-on-top, all Spaces.",
+  "main": "main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "dependencies": {
+    "electron": "^42.4.0"
+  }
+}

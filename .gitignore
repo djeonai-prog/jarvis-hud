@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+web/dist/
+server/dist/
+out/
+
+# Secrets — never commit (read from ~/.hermes/.env at runtime)
+.env
+*.env
+**/.env
+!*.env.example
+
+# Python virtualenvs
+.venv/
+**/.venv/
+.tts-venv/
+__pycache__/
+*.pyc
+
+# Wake-word training scratch (large: cloned repos, datasets, generated samples)
+wake-training/
+
+# Build/run scratch + logs
+.build/
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+*.swp
