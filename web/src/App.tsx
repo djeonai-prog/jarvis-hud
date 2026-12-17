@@ -249,6 +249,15 @@ export default function App() {
       </div>
       <HudFrame />
 
+      {/* Close button (frameless window has no title bar) */}
+      <button
+        onClick={() => window.close()}
+        title="Close Tania"
+        className="absolute top-3 right-3 z-50 flex h-7 w-7 items-center justify-center rounded-full border border-hud-muted/40 bg-black/50 text-hud-muted transition-all hover:border-red-500/70 hover:bg-red-500/20 hover:text-red-400 pointer-events-auto"
+      >
+        <Icon.close size={14} />
+      </button>
+
       {/* ── Desktop grid: top / body / bottom ─────────────────────────────── */}
       <div className="relative z-30 grid h-full grid-rows-[auto_1fr_auto]">
         <TopBar info={sysInfo} connected={socket.connected} clock={clock} onCommand={handleSend} />

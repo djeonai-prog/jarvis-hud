@@ -10,12 +10,15 @@ import { join } from "node:path";
  * It just loads the locally-served HUD (the server runs under launchd).
  */
 
-// The macOS GPU process was crashing (exit_code=5), which killed the HUD's
-// WebGL reactor and blanked the window. Force ANGLE/Metal and keep the GPU from
-// being disabled; fall back to software GL if the GPU process still dies.
-app.commandLine.appendSwitch("use-angle", "metal");
-app.commandLine.appendSwitch("ignore-gpu-blocklist");
+// The macOS GPU (ANGLE/Metal) process crashes repeatedly here (exit_code=5),
+// which makes Chromium fall back to --use-gl=disabled — killing the WebGL
+// reactor and blanking the window white. Force ANGLE over SwiftShader (pure
+// software GL): the reactor is lightweight, so this renders reliably without
+// depending on the crashing Metal backend.
+app.commandLine.appendSwitch("use-gl", "angle");
+app.commandLine.appendSwitch("use-angle", "swiftshader");
 app.commandLine.appendSwitch("enable-unsafe-swiftshader");
+app.commandLine.appendSwitch("ignore-gpu-blocklist");
 
 const URL = process.env.HUD_URL ?? "http://localhost:9120";
 const USER = process.env.JARVIS_USER ?? "djeon";
@@ -94,6 +97,6 @@ app.whenReady().then(() => {
 });
 
 app.on("will-quit", () => globalShortcut.unregisterAll());
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
-});
+// Quit fully when the HUD window is closed (the ✕ button / ⌘W), so relaunching
+// from the Dock starts a fresh window instead of finding a windowless process.
+app.on("window-all-closed", () => app.quit());
